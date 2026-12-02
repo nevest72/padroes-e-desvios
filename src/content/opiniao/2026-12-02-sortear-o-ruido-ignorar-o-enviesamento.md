@@ -9,7 +9,7 @@ summary: >-
   decidir o acesso ao ensino superior. A proposta resolve o ruído, mas não o
   enviesamento: quem beneficia de notas internas inflacionadas não ganha uma
   décima, muda de escalão.
-draft: true
+draft: false
 title_en: Randomising the noise, ignoring the bias
 summary_en: >-
   Rodrigo Queiroz e Melo proposes grade bands and a lottery so that a tenth of a
