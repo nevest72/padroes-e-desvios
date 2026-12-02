@@ -149,10 +149,13 @@ body_en: >-
   seem more appealing, but they are highly permeable to assessors’
   subjectivities and tend to reward the cultural capital of candidates and their
   families, including, in the case of interviews, the dynamics inherent in
-  interpersonal relations. They therefore do not guarantee that results are
-  comparable across candidates, clearly opening the door to bias and to the
-  systematic favouring of certain social groups. So, although more limited, a
-  model based on exam results appears fairer.
+  interpersonal relations
+  ([2025](https://www.bloomsburycollections.com/monograph-detail?docid=b-9781350446717&pdfid=9781350446717.ch-8.pdf&tocid=b-9781350446717-chapter8),
+  [2026](https://repositorio-aberto.up.pt/bitstream/10216/174589/2/781513.pdf)).
+  They therefore do not guarantee that results are comparable across candidates,
+  clearly opening the door to bias and to the systematic favouring of certain
+  social groups. So, although more limited, a model based on exam results
+  appears fairer.
 
 
   Finally, the idea of establishing bands (score intervals) to determine who
