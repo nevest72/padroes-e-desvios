@@ -14,9 +14,11 @@ content:
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       primary: title
-      sort: date
-      order: desc
       fields: [title, date, outlet]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Título
@@ -76,12 +78,13 @@ content:
         label: Tipo
         type: select
         required: true
-        values:
-          - { value: art, label: Artigo em revista }
-          - { value: book, label: Livro }
-          - { value: chap, label: Capítulo de livro }
-          - { value: proc, label: Texto em atas }
-          - { value: issue, label: Organização de número temático }
+        options:
+          values:
+            - { value: art, label: Artigo em revista }
+            - { value: book, label: Livro }
+            - { value: chap, label: Capítulo de livro }
+            - { value: proc, label: Texto em atas }
+            - { value: issue, label: Organização de número temático }
       - name: year
         label: Ano
         type: number
@@ -92,10 +95,11 @@ content:
       - name: who
         label: Autores do site (para os filtros)
         type: select
-        list: true
-        values:
-          - { value: tn, label: Tiago Neves }
-          - { value: gn, label: Gil Nata }
+        options:
+          multiple: true
+          values:
+            - { value: tn, label: Tiago Neves }
+            - { value: gn, label: Gil Nata }
       - name: authors
         label: Autores (APA 7)
         type: string
@@ -135,12 +139,13 @@ content:
       - name: kind
         label: Tipo
         type: select
-        values:
-          - { value: news, label: Notícia }
-          - { value: int, label: Entrevista }
-          - { value: tv, label: Televisão }
-          - { value: col, label: Crónica }
-          - { value: parl, label: Parlamento }
+        options:
+          values:
+            - { value: news, label: Notícia }
+            - { value: int, label: Entrevista }
+            - { value: tv, label: Televisão }
+            - { value: col, label: Crónica }
+            - { value: parl, label: Parlamento }
       - name: title
         label: Título
         type: string
@@ -163,7 +168,7 @@ content:
     path: src/data/projetos.json
     format: json
     list: true
-    description: "A ordem desta lista é a ordem no site."
+    # A ordem desta lista é a ordem no site.
     fields:
       - name: name
         label: Nome curto
