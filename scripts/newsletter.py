@@ -7,6 +7,8 @@ Corre no GitHub Actions sempre que muda algo em src/content/opiniao/.
 - Textos com o texto completo no site: o email leva o texto completo e a ligação para a página
   (e, se saíram primeiro num jornal, a indicação «Publicado originalmente no …»).
 - Textos que estão só no jornal: o email leva o resumo e a ligação para o jornal.
+- Textos com versão inglesa (título e texto em inglês): o mesmo email leva as duas versões,
+  primeiro a portuguesa e depois a inglesa, para servir todos os subscritores.
 - Depois de enviar, o texto é acrescentado ao registo, para nunca ser enviado duas vezes.
 
 Variáveis de ambiente:
@@ -72,6 +74,25 @@ def em_outlet(o):
     return "no " + o
 
 
+def juntar_nomes_en(nomes):
+    nomes = [n for n in (nomes or []) if n]
+    if len(nomes) < 2:
+        return "".join(nomes)
+    if len(nomes) == 2:
+        return f"{nomes[0]} and {nomes[1]}"
+    return ", ".join(nomes[:-1]) + ", and " + nomes[-1]
+
+
+def enderecos_completos(texto):
+    """Imagens e ligações internas passam a endereços completos."""
+    texto = re.sub(r"\]\((/[^)\s]*)", lambda m: f"]({SITE}{m.group(1)}", texto)
+    return re.sub(r'src="(/[^"]*)"', lambda m: f'src="{SITE}{m.group(1)}"', texto)
+
+
+def tem_ingles(t):
+    return bool((t.get("title_en") or "").strip() and (t.get("body_en") or "").strip())
+
+
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
 
@@ -83,10 +104,9 @@ def montar_email(t):
     partes = []
     if nativo:
         link = f"{SITE}/opiniao/{t['id']}/"
-        corpo = t["corpo"]
-        # Imagens e ligações internas passam a endereços completos.
-        corpo = re.sub(r"\]\((/[^)\s]*)", lambda m: f"]({SITE}{m.group(1)}", corpo)
-        corpo = re.sub(r'src="(/[^"]*)"', lambda m: f'src="{SITE}{m.group(1)}"', corpo)
+        corpo = enderecos_completos(t["corpo"])
+        if tem_ingles(t):
+            partes.append("*English version below.*")
         partes.append(f"*Por {autores}*")
         if resumo:
             partes.append(f"**{resumo}**")
@@ -96,13 +116,26 @@ def montar_email(t):
             quando = f", a {d.day} de {MESES[d.month - 1]} de {d.year}" if d else ""
             partes.append(f"*Publicado originalmente {em_outlet(t['outlet'])}{quando}.*")
         partes.append(f"[Ler no site Padrões e Desvios]({link})")
+        if tem_ingles(t):
+            resumo_en = (t.get("summary_en") or "").strip()
+            partes.append("---")
+            partes.append(f"## {t['title_en'].strip()}")
+            partes.append(f"*By {juntar_nomes_en(t.get('authors') or ['Tiago Neves', 'Gil Nata'])}*")
+            if resumo_en:
+                partes.append(f"**{resumo_en}**")
+            partes.append(enderecos_completos(t["body_en"].strip()))
+            partes.append("*Translated from the Portuguese.*")
+            partes.append(f"[Read on Padrões e Desvios]({SITE}/en/opiniao/{t['id']}/)")
     else:
         link = t.get("url") or f"{SITE}/#opiniao"
         partes.append(f"Novo texto de opinião de {autores}, publicado {em_outlet(t.get('outlet') or 'jornal')}.")
         if resumo:
             partes.append(resumo)
         partes.append(f"[Ler o texto]({link})")
-    return {"subject": t["title"], "body": "\n\n".join(partes)}, (link if nativo else None)
+    assunto = t["title"]
+    if nativo and tem_ingles(t):
+        assunto = f"{t['title']} | {t['title_en'].strip()}"
+    return {"subject": assunto, "body": "\n\n".join(partes)}, (link if nativo else None)
 
 
 def esperar_pagina(url, minutos=12):
